@@ -42,10 +42,10 @@ body {
 
 .login-box {
     background: white;
-    padding: 35px;
-    border-radius: 15px;
     width: 100%;
     max-width: 400px;
+    padding: 35px;
+    border-radius: 15px;
     box-shadow: 0 10px 35px #0003;
 }
 
@@ -74,8 +74,8 @@ body {
 
 .subtitle {
     text-align: center;
-    font-size: 13px;
     color: #64748b;
+    font-size: 13px;
     margin: 10px 0 25px;
 }
 
@@ -107,8 +107,8 @@ input {
     position: absolute;
     right: 12px;
     top: 10px;
-    border: none;
     background: none;
+    border: none;
     cursor: pointer;
     color: #64748b;
 }
@@ -117,8 +117,8 @@ input {
     width: 100%;
     background: #2563eb;
     color: white;
-    border: none;
     padding: 14px;
+    border: none;
     border-radius: 7px;
     font-weight: bold;
     cursor: pointer;
@@ -137,9 +137,9 @@ input {
 }
 
 .restricted {
-    text-align: center;
     color: #64748b;
     font-size: 12px;
+    text-align: center;
     margin-top: 20px;
 }
 
@@ -150,8 +150,8 @@ header {
     color: white;
     padding: 20px 5%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     gap: 15px;
 }
 
@@ -166,8 +166,8 @@ header {
 }
 
 .header-title p {
-    font-size: 12px;
     color: #cbd5e1;
+    font-size: 12px;
     margin-top: 5px;
 }
 
@@ -180,8 +180,8 @@ header {
     background: #ffffff15;
     color: white;
     border: 1px solid #ffffff40;
-    border-radius: 7px;
     padding: 10px 15px;
+    border-radius: 7px;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -198,7 +198,7 @@ header {
 
 main {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1250px;
     margin: auto;
     padding: 30px 25px;
     flex: 1;
@@ -209,14 +209,14 @@ main {
 }
 
 .welcome h2 {
-    color: #163354;
     font-size: 23px;
+    color: #163354;
     margin-bottom: 8px;
 }
 
 .welcome p {
-    color: #64748b;
     font-size: 14px;
+    color: #64748b;
 }
 
 .date {
@@ -225,6 +225,8 @@ main {
     margin-top: 12px;
 }
 
+/* MÓDULOS */
+
 .modules {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -232,14 +234,12 @@ main {
 }
 
 .module {
-    display: block;
     background: white;
     border: none;
     border-top: 4px solid var(--color);
     border-radius: 10px;
-    padding: 22px 12px;
+    padding: 20px 12px;
     text-align: center;
-    text-decoration: none;
     color: #1e293b;
     box-shadow: 0 3px 10px #0000000a;
     transition: 0.2s;
@@ -253,20 +253,20 @@ main {
 }
 
 .module-icon {
+    width: 52px;
+    height: 52px;
     background: var(--light);
     color: var(--color);
-    width: 55px;
-    height: 55px;
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 13px;
+    margin: 0 auto 12px;
 }
 
 .module-icon svg {
-    width: 29px;
-    height: 29px;
+    width: 28px;
+    height: 28px;
 }
 
 .module h3 {
@@ -275,28 +275,31 @@ main {
 }
 
 .module p {
-    color: #64748b;
     font-size: 12px;
+    color: #64748b;
     line-height: 1.5;
 }
 
 footer {
-    text-align: center;
     background: #e2e8f0;
     color: #64748b;
     padding: 18px;
     font-size: 12px;
+    text-align: center;
 }
 
 /* RESPONSIVIDADE */
 
 @media (max-width: 950px) {
+
     .modules {
         grid-template-columns: repeat(3, 1fr);
     }
+
 }
 
 @media (max-width: 650px) {
+
     .modules {
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
@@ -317,6 +320,7 @@ footer {
     .module {
         padding: 18px 8px;
     }
+
 }
 
 </style>
@@ -324,7 +328,7 @@ footer {
 
 <body>
 
-<!-- TELA DE LOGIN -->
+<!-- LOGIN -->
 
 <section id="loginScreen" class="login-container">
 
@@ -381,7 +385,7 @@ footer {
                 class="login-button"
                 disabled
             >
-                Entrar no sistema
+                Conectando...
             </button>
 
         </form>
@@ -443,9 +447,11 @@ footer {
     </main>
 
     <footer>
+
         Engenharia Química &copy;
         <span id="year"></span>
         | Plataforma Computacional
+
     </footer>
 
 </section>
@@ -453,12 +459,14 @@ footer {
 <script>
 
 /* =====================================
-   CONFIGURAÇÃO DO SUPABASE
+   CONEXÃO COM O SUPABASE
 ===================================== */
 
-const SUPABASE_URL = "COLE_AQUI_A_URL";
+const SUPABASE_URL =
+    "https://bfziaatvxpbddauyopgs.supabase.co";
 
-const SUPABASE_KEY = "COLE_AQUI_A_CHAVE_PUBLICA";
+const SUPABASE_KEY =
+    "sb_publishable_37VDGmQD1qVLgFMtPiaNUw_VIcDebx_";
 
 let client = null;
 
@@ -510,7 +518,7 @@ const modules = [
 
     {
         title: "Operações Unitárias",
-        description: "Equipamentos e separações",
+        description: "Operações físicas e separações",
         icon: "factory",
         color: "#475569",
         light: "#f1f5f9",
@@ -525,6 +533,26 @@ const modules = [
         color: "#7c3aed",
         light: "#f5f3ff",
         page: "reatores.html",
+        available: false
+    },
+
+    {
+        title: "Equipamentos Industriais",
+        description: "Seleção e dimensionamento",
+        icon: "cog",
+        color: "#0284c7",
+        light: "#e0f2fe",
+        page: "equipamentos.html",
+        available: false
+    },
+
+    {
+        title: "Processos Industriais",
+        description: "Integração e processos produtivos",
+        icon: "workflow",
+        color: "#9333ea",
+        light: "#faf5ff",
+        page: "processos.html",
         available: false
     },
 
@@ -570,7 +598,7 @@ const modules = [
 
     {
         title: "Projetos Industriais",
-        description: "Fluxogramas e dimensionamento",
+        description: "PFD, P&ID e engenharia",
         icon: "drafting-compass",
         color: "#b45309",
         light: "#fffbeb",
@@ -600,11 +628,11 @@ const loginScreen =
 const dashboardScreen =
     document.getElementById("dashboardScreen");
 
-const loginButton =
-    document.getElementById("loginButton");
-
 const loginForm =
     document.getElementById("loginForm");
+
+const loginButton =
+    document.getElementById("loginButton");
 
 const logoutButton =
     document.getElementById("logoutButton");
@@ -619,7 +647,7 @@ const dashboardMessage =
     document.getElementById("dashboardMessage");
 
 /* =====================================
-   CRIAÇÃO DOS MÓDULOS
+   CRIAR MÓDULOS
 ===================================== */
 
 const container =
@@ -646,10 +674,14 @@ modules.forEach(module => {
     card.addEventListener("click", () => {
 
         if (module.available) {
+
             window.location.href = module.page;
+
         } else {
+
             dashboardMessage.textContent =
                 module.title + ": módulo em desenvolvimento.";
+
         }
 
     });
@@ -663,30 +695,47 @@ modules.forEach(module => {
 ===================================== */
 
 function updateIcons() {
+
     if (window.lucide) {
         lucide.createIcons();
     }
+
 }
 
 updateIcons();
 
 document.getElementById("currentDate").textContent =
     new Date().toLocaleDateString("pt-BR", {
+
         weekday: "long",
         day: "numeric",
         month: "long",
         year: "numeric"
+
     });
 
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
 /* =====================================
-   MOSTRAR SENHA
+   MOSTRAR OU OCULTAR SENHA
 ===================================== */
 
-document.getElementById("togglePassword")
-.addEventListener("click", function () {
+const togglePassword =
+    document.getElementById("togglePassword");
+
+function resetPasswordVisibility() {
+
+    password.type = "password";
+
+    togglePassword.innerHTML =
+        '<i data-lucide="eye"></i>';
+
+    updateIcons();
+
+}
+
+togglePassword.addEventListener("click", function () {
 
     password.type =
         password.type === "password"
@@ -703,7 +752,7 @@ document.getElementById("togglePassword")
 });
 
 /* =====================================
-   CONTROLE DE TELAS
+   CONTROLE DAS TELAS
 ===================================== */
 
 function showDashboard() {
@@ -712,7 +761,9 @@ function showDashboard() {
     dashboardScreen.hidden = false;
 
     password.value = "";
-    password.type = "password";
+
+    resetPasswordVisibility();
+
     message.textContent = "";
     dashboardMessage.textContent = "";
 
@@ -724,46 +775,52 @@ function showLogin() {
     loginScreen.hidden = false;
 
     password.value = "";
-    password.type = "password";
+
+    resetPasswordVisibility();
 
 }
 
 /* =====================================
-   INICIALIZAÇÃO DO SUPABASE
+   INICIALIZAR SUPABASE
 ===================================== */
 
 async function initialize() {
 
-    if (
-        SUPABASE_URL.includes("COLE_AQUI") ||
-        SUPABASE_KEY.includes("COLE_AQUI")
-    ) {
-
-        message.textContent =
-            "Aguardando configuração do Supabase.";
-
-        loginButton.disabled = true;
-
-        return;
-    }
-
     try {
 
+        if (!window.supabase) {
+
+            throw new Error(
+                "Biblioteca Supabase não carregada"
+            );
+
+        }
+
         client = window.supabase.createClient(
+
             SUPABASE_URL,
             SUPABASE_KEY
+
         );
 
         client.auth.onAuthStateChange(
+
             (event, session) => {
 
                 if (session) {
-                    showDashboard();
+
+                    if (dashboardScreen.hidden) {
+                        showDashboard();
+                    }
+
                 } else {
+
                     showLogin();
+
                 }
 
             }
+
         );
 
         const { data, error } =
@@ -772,19 +829,31 @@ async function initialize() {
         if (error) throw error;
 
         if (data.session) {
+
             showDashboard();
+
         } else {
+
             showLogin();
+
         }
 
         loginButton.disabled = false;
 
+        loginButton.textContent =
+            "Entrar no sistema";
+
     } catch (error) {
 
+        showLogin();
+
         message.textContent =
-            "Erro ao conectar ao Supabase.";
+            "Erro ao inicializar a conexão com o Supabase.";
 
         loginButton.disabled = true;
+
+        loginButton.textContent =
+            "Conexão indisponível";
 
         console.error(error);
 
@@ -797,7 +866,9 @@ async function initialize() {
 ===================================== */
 
 loginForm.addEventListener(
+
     "submit",
+
     async function (event) {
 
         event.preventDefault();
@@ -805,7 +876,9 @@ loginForm.addEventListener(
         if (!client) return;
 
         loginButton.disabled = true;
+
         loginButton.textContent = "Entrando...";
+
         message.textContent = "";
 
         try {
@@ -813,17 +886,22 @@ loginForm.addEventListener(
             const { data, error } =
                 await client.auth.signInWithPassword({
 
-                    email: document.getElementById("email")
+                    email:
+                        document.getElementById("email")
                         .value.trim(),
 
-                    password: password.value
+                    password:
+                        password.value
 
                 });
 
             if (error || !data.session) {
+
                 message.textContent =
-                    "Credenciais inválidas ou falha de conexão.";
+                    "E-mail ou senha inválidos, ou falha de conexão.";
+
                 return;
+
             }
 
             showDashboard();
@@ -833,14 +911,19 @@ loginForm.addEventListener(
             message.textContent =
                 "Erro de conexão. Tente novamente.";
 
+            console.error(error);
+
         } finally {
 
             loginButton.disabled = false;
-            loginButton.textContent = "Entrar no sistema";
+
+            loginButton.textContent =
+                "Entrar no sistema";
 
         }
 
     }
+
 );
 
 /* =====================================
@@ -848,7 +931,9 @@ loginForm.addEventListener(
 ===================================== */
 
 logoutButton.addEventListener(
+
     "click",
+
     async function () {
 
         if (!client) return;
@@ -878,6 +963,7 @@ logoutButton.addEventListener(
         }
 
     }
+
 );
 
 initialize();
@@ -886,4 +972,5 @@ initialize();
 
 </body>
 </html>
+
 
