@@ -1,1 +1,889 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Engenharia Química</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* LOGIN */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #102a43, #2563eb);
+    padding: 20px;
+}
+
+.login-box {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 35px #0003;
+}
+
+.logo {
+    width: 75px;
+    height: 75px;
+    background: #dbeafe;
+    color: #2563eb;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.logo svg {
+    width: 38px;
+    height: 38px;
+}
+
+.login-box h1 {
+    text-align: center;
+    color: #163354;
+    font-size: 26px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+    margin: 10px 0 25px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #64748b;
+}
+
+.login-button {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.message {
+    color: #dc2626;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.restricted {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* CABEÇALHO */
+
+header {
+    background: #163354;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-title h1 {
+    font-size: 24px;
+}
+
+.header-title p {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-top: 5px;
+}
+
+.header-title > svg {
+    width: 38px;
+    height: 38px;
+}
+
+.logout {
+    background: #ffffff15;
+    color: white;
+    border: 1px solid #ffffff40;
+    border-radius: 7px;
+    padding: 10px 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 25px;
+    flex: 1;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    color: #163354;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.date {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.module {
+    display: block;
+    background: white;
+    border: none;
+    border-top: 4px solid var(--color);
+    border-radius: 10px;
+    padding: 22px 12px;
+    text-align: center;
+    text-decoration: none;
+    color: #1e293b;
+    box-shadow: 0 3px 10px #0000000a;
+    transition: 0.2s;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.module:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #00000015;
+}
+
+.module-icon {
+    background: var(--light);
+    color: var(--color);
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 13px;
+}
+
+.module-icon svg {
+    width: 29px;
+    height: 29px;
+}
+
+.module h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.module p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    background: #e2e8f0;
+    color: #64748b;
+    padding: 18px;
+    font-size: 12px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 950px) {
+    .modules {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .modules {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .header-title h1 {
+        font-size: 17px;
+    }
+
+    .header-title > svg {
+        display: none;
+    }
+
+    main {
+        padding: 20px 12px;
+    }
+
+    .module {
+        padding: 18px 8px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TELA DE LOGIN -->
+
+<section id="loginScreen" class="login-container">
+
+    <div class="login-box">
+
+        <div class="logo">
+            <i data-lucide="flask-conical"></i>
+        </div>
+
+        <h1>Engenharia Química</h1>
+
+        <p class="subtitle">
+            Sistema Integrado de Engenharia de Processos
+        </p>
+
+        <form id="loginForm">
+
+            <label for="email">E-mail</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Digite seu e-mail"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Senha</label>
+
+            <div class="password-field">
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    id="togglePassword"
+                    class="toggle-password"
+                    aria-label="Mostrar ou ocultar senha"
+                >
+                    <i data-lucide="eye"></i>
+                </button>
+
+            </div>
+
+            <button
+                type="submit"
+                id="loginButton"
+                class="login-button"
+                disabled
+            >
+                Entrar no sistema
+            </button>
+
+        </form>
+
+        <p id="message" class="message" role="status"></p>
+
+        <p class="restricted">
+            Plataforma computacional de acesso restrito
+        </p>
+
+    </div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboardScreen" class="dashboard" hidden>
+
+    <header>
+
+        <div class="header-title">
+
+            <i data-lucide="flask-conical"></i>
+
+            <div>
+                <h1>ENGENHARIA QUÍMICA</h1>
+                <p>Sistema Integrado de Engenharia de Processos</p>
+            </div>
+
+        </div>
+
+        <button class="logout" id="logoutButton">
+            <i data-lucide="log-out"></i>
+            Sair
+        </button>
+
+    </header>
+
+    <main>
+
+        <div class="welcome">
+
+            <h2>Painel de Engenharia Química</h2>
+
+            <p>
+                Selecione uma ferramenta computacional.
+            </p>
+
+            <div class="date" id="currentDate"></div>
+
+        </div>
+
+        <div class="modules" id="modules"></div>
+
+        <p id="dashboardMessage"
+           class="message"
+           role="status"></p>
+
+    </main>
+
+    <footer>
+        Engenharia Química &copy;
+        <span id="year"></span>
+        | Plataforma Computacional
+    </footer>
+
+</section>
+
+<script>
+
+/* =====================================
+   CONFIGURAÇÃO DO SUPABASE
+===================================== */
+
+const SUPABASE_URL = "COLE_AQUI_A_URL";
+
+const SUPABASE_KEY = "COLE_AQUI_A_CHAVE_PUBLICA";
+
+let client = null;
+
+/* =====================================
+   MÓDULOS DO SISTEMA
+===================================== */
+
+const modules = [
+
+    {
+        title: "Balanço de Massa",
+        description: "Correntes e conservação de massa",
+        icon: "scale",
+        color: "#2563eb",
+        light: "#eff6ff",
+        page: "balanco-massa.html",
+        available: false
+    },
+
+    {
+        title: "Balanço de Energia",
+        description: "Calor, trabalho e entalpia",
+        icon: "flame",
+        color: "#ea580c",
+        light: "#fff7ed",
+        page: "balanco-energia.html",
+        available: false
+    },
+
+    {
+        title: "Termodinâmica",
+        description: "Equilíbrio e propriedades",
+        icon: "thermometer",
+        color: "#dc2626",
+        light: "#fef2f2",
+        page: "termodinamica.html",
+        available: false
+    },
+
+    {
+        title: "Fenômenos de Transporte",
+        description: "Momento, calor e massa",
+        icon: "waves",
+        color: "#0891b2",
+        light: "#ecfeff",
+        page: "fenomenos-transporte.html",
+        available: false
+    },
+
+    {
+        title: "Operações Unitárias",
+        description: "Equipamentos e separações",
+        icon: "factory",
+        color: "#475569",
+        light: "#f1f5f9",
+        page: "operacoes-unitarias.html",
+        available: false
+    },
+
+    {
+        title: "Reatores Químicos",
+        description: "Cinética e dimensionamento",
+        icon: "flask-conical",
+        color: "#7c3aed",
+        light: "#f5f3ff",
+        page: "reatores.html",
+        available: false
+    },
+
+    {
+        title: "Modelagem Matemática",
+        description: "Equações e modelos de processos",
+        icon: "calculator",
+        color: "#4338ca",
+        light: "#eef2ff",
+        page: "modelagem.html",
+        available: false
+    },
+
+    {
+        title: "Simulação Numérica",
+        description: "Métodos e soluções numéricas",
+        icon: "chart-line",
+        color: "#15803d",
+        light: "#f0fdf4",
+        page: "simulacao.html",
+        available: false
+    },
+
+    {
+        title: "Otimização de Processos",
+        description: "Parâmetros e condições ótimas",
+        icon: "target",
+        color: "#db2777",
+        light: "#fdf2f8",
+        page: "otimizacao.html",
+        available: false
+    },
+
+    {
+        title: "Controle de Processos",
+        description: "Dinâmica, PID e automação",
+        icon: "sliders-horizontal",
+        color: "#0d9488",
+        light: "#f0fdfa",
+        page: "controle.html",
+        available: false
+    },
+
+    {
+        title: "Projetos Industriais",
+        description: "Fluxogramas e dimensionamento",
+        icon: "drafting-compass",
+        color: "#b45309",
+        light: "#fffbeb",
+        page: "projetos.html",
+        available: false
+    },
+
+    {
+        title: "Propriedades Físico-Químicas",
+        description: "Banco de propriedades",
+        icon: "database",
+        color: "#0369a1",
+        light: "#f0f9ff",
+        page: "propriedades.html",
+        available: false
+    }
+
+];
+
+/* =====================================
+   ELEMENTOS DA INTERFACE
+===================================== */
+
+const loginScreen =
+    document.getElementById("loginScreen");
+
+const dashboardScreen =
+    document.getElementById("dashboardScreen");
+
+const loginButton =
+    document.getElementById("loginButton");
+
+const loginForm =
+    document.getElementById("loginForm");
+
+const logoutButton =
+    document.getElementById("logoutButton");
+
+const password =
+    document.getElementById("password");
+
+const message =
+    document.getElementById("message");
+
+const dashboardMessage =
+    document.getElementById("dashboardMessage");
+
+/* =====================================
+   CRIAÇÃO DOS MÓDULOS
+===================================== */
+
+const container =
+    document.getElementById("modules");
+
+modules.forEach(module => {
+
+    const card = document.createElement("button");
+
+    card.type = "button";
+    card.className = "module";
+
+    card.style.setProperty("--color", module.color);
+    card.style.setProperty("--light", module.light);
+
+    card.innerHTML = `
+        <div class="module-icon">
+            <i data-lucide="${module.icon}"></i>
+        </div>
+        <h3>${module.title}</h3>
+        <p>${module.description}</p>
+    `;
+
+    card.addEventListener("click", () => {
+
+        if (module.available) {
+            window.location.href = module.page;
+        } else {
+            dashboardMessage.textContent =
+                module.title + ": módulo em desenvolvimento.";
+        }
+
+    });
+
+    container.appendChild(card);
+
+});
+
+/* =====================================
+   ÍCONES E DATA
+===================================== */
+
+function updateIcons() {
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+}
+
+updateIcons();
+
+document.getElementById("currentDate").textContent =
+    new Date().toLocaleDateString("pt-BR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+/* =====================================
+   MOSTRAR SENHA
+===================================== */
+
+document.getElementById("togglePassword")
+.addEventListener("click", function () {
+
+    password.type =
+        password.type === "password"
+        ? "text"
+        : "password";
+
+    this.innerHTML =
+        password.type === "password"
+        ? '<i data-lucide="eye"></i>'
+        : '<i data-lucide="eye-off"></i>';
+
+    updateIcons();
+
+});
+
+/* =====================================
+   CONTROLE DE TELAS
+===================================== */
+
+function showDashboard() {
+
+    loginScreen.hidden = true;
+    dashboardScreen.hidden = false;
+
+    password.value = "";
+    password.type = "password";
+    message.textContent = "";
+    dashboardMessage.textContent = "";
+
+}
+
+function showLogin() {
+
+    dashboardScreen.hidden = true;
+    loginScreen.hidden = false;
+
+    password.value = "";
+    password.type = "password";
+
+}
+
+/* =====================================
+   INICIALIZAÇÃO DO SUPABASE
+===================================== */
+
+async function initialize() {
+
+    if (
+        SUPABASE_URL.includes("COLE_AQUI") ||
+        SUPABASE_KEY.includes("COLE_AQUI")
+    ) {
+
+        message.textContent =
+            "Aguardando configuração do Supabase.";
+
+        loginButton.disabled = true;
+
+        return;
+    }
+
+    try {
+
+        client = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
+        client.auth.onAuthStateChange(
+            (event, session) => {
+
+                if (session) {
+                    showDashboard();
+                } else {
+                    showLogin();
+                }
+
+            }
+        );
+
+        const { data, error } =
+            await client.auth.getSession();
+
+        if (error) throw error;
+
+        if (data.session) {
+            showDashboard();
+        } else {
+            showLogin();
+        }
+
+        loginButton.disabled = false;
+
+    } catch (error) {
+
+        message.textContent =
+            "Erro ao conectar ao Supabase.";
+
+        loginButton.disabled = true;
+
+        console.error(error);
+
+    }
+
+}
+
+/* =====================================
+   AUTENTICAÇÃO
+===================================== */
+
+loginForm.addEventListener(
+    "submit",
+    async function (event) {
+
+        event.preventDefault();
+
+        if (!client) return;
+
+        loginButton.disabled = true;
+        loginButton.textContent = "Entrando...";
+        message.textContent = "";
+
+        try {
+
+            const { data, error } =
+                await client.auth.signInWithPassword({
+
+                    email: document.getElementById("email")
+                        .value.trim(),
+
+                    password: password.value
+
+                });
+
+            if (error || !data.session) {
+                message.textContent =
+                    "Credenciais inválidas ou falha de conexão.";
+                return;
+            }
+
+            showDashboard();
+
+        } catch (error) {
+
+            message.textContent =
+                "Erro de conexão. Tente novamente.";
+
+        } finally {
+
+            loginButton.disabled = false;
+            loginButton.textContent = "Entrar no sistema";
+
+        }
+
+    }
+);
+
+/* =====================================
+   LOGOUT
+===================================== */
+
+logoutButton.addEventListener(
+    "click",
+    async function () {
+
+        if (!client) return;
+
+        logoutButton.disabled = true;
+
+        try {
+
+            const { error } =
+                await client.auth.signOut();
+
+            if (error) throw error;
+
+            loginForm.reset();
+
+            showLogin();
+
+        } catch (error) {
+
+            dashboardMessage.textContent =
+                "Não foi possível encerrar a sessão.";
+
+        } finally {
+
+            logoutButton.disabled = false;
+
+        }
+
+    }
+);
+
+initialize();
+
+</script>
+
+</body>
+</html>
+
